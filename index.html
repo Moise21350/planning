@@ -3,191 +3,166 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f766e">
 <title>Planning</title>
 <style>
-/* ===== Thèmes : toutes les couleurs passent par ces variables ===== */
+/* ===== Thèmes : couleurs en variables ===== */
 :root{
-  --bg:#f3f5f6; --carte:#ffffff; --texte:#14201f; --doux:#66737a; --bord:#dde3e5;
-  --accent:#0f766e; --accent-t:#ffffff; --accent-fond:#e1f2ef; --danger:#c8383d;
-  --r:12px; --police:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  
+  .haut{-webkit-app-region:drag}
+  4. 
+	• .haut button{-webkit-app-region:no-drag}
+
 }
 :root[data-theme="dark"]{
-  --bg:#0e1415; --carte:#162022; --texte:#e5eeed; --doux:#8a9c9f; --bord:#25343a;
-  --accent:#5fd4c4; --accent-t:#0b1a18; --accent-fond:#173532; --danger:#ff7a7f;
+  --fond-page:linear-gradient(135deg,#0c1a1e,#1f2a3c);
+  --verre:rgba(18,28,30,.55); --texte:#e6efee; --doux:#92a4a7; --survol:rgba(255,255,255,.08);
+  --accent:#5fd4c4; --accent-t:#0b1a18; --danger:#ff7a7f;
 }
 *{box-sizing:border-box;margin:0}
-html{color-scheme:light}
+html{background:var(--fond-page);background-attachment:fixed;color-scheme:light}
 :root[data-theme="dark"]{color-scheme:dark}
-body{font:16px/1.45 var(--police);background:var(--bg);color:var(--texte);
-  padding:env(safe-area-inset-top) 0 0;min-height:100vh}
+body{font:13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texte);
+  min-height:100vh;display:grid;place-items:center}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 
-/* ===== En-tête et navigation ===== */
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bord);
-  display:flex;align-items:center;gap:16px;padding:10px 20px}
-header h1{font-size:1.1rem;font-weight:700;letter-spacing:-.01em}
-nav{display:flex;gap:4px;margin-left:auto}
-nav button{padding:7px 14px;border-radius:999px;color:var(--doux);font-weight:600}
-nav button[aria-current="true"]{background:var(--accent-fond);color:var(--accent)}
-#etatSync{font-size:.78rem;color:var(--doux)}
-#btnTheme{width:36px;height:36px;border-radius:50%;border:1px solid var(--bord);font-size:1rem}
+/* ===== Widget : taille fixe 350 x 500, verre dépoli, sans bordure ===== */
+.widget{width:350px;height:500px;max-width:100vw;max-height:100vh;display:flex;flex-direction:column;
+  background:var(--verre);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
+  border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.18);overflow:hidden}
 
-main{max-width:1100px;margin:0 auto;padding:20px}
-.barre{display:flex;align-items:center;gap:8px;margin-bottom:16px}
-.barre h2{font-size:1.4rem;letter-spacing:-.02em;text-transform:capitalize;flex:1}
-.barre button{border:1px solid var(--bord);border-radius:8px;padding:6px 12px;background:var(--carte)}
-.compteur{color:var(--doux);font-size:.9rem}
+/* ===== Barre du haut ===== */
+.haut{display:flex;align-items:center;gap:4px;padding:10px 10px 6px 14px}
+.haut h1{font-size:14px;font-weight:700;letter-spacing:-.01em;text-transform:capitalize;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.haut small{color:var(--doux);font-weight:400;margin-left:4px}
+.fleche{width:22px;height:22px;border-radius:6px;color:var(--doux);font-size:15px;line-height:1}
+.fleche:hover,.suppr:hover{background:var(--survol)}
+.espace{flex:1}
+.vues{display:flex;background:var(--survol);border-radius:7px;padding:2px}
+.vues button{padding:2px 8px;border-radius:5px;font-size:11px;font-weight:600;color:var(--doux)}
+.vues button[aria-current="true"]{background:var(--accent);color:var(--accent-t)}
+#theme{width:22px;height:22px;border-radius:6px;color:var(--doux);font-size:13px}
+#etat{width:6px;height:6px;border-radius:50%;background:var(--doux);opacity:.6;margin:0 2px;flex:none}
+#etat.ok{background:#22a06b;opacity:1}
 
-/* ===== Cartes et tâches ===== */
-.carte{background:var(--carte);border:1px solid var(--bord);border-radius:var(--r);padding:14px}
-.carte.aujourdhui{border-color:var(--accent)}
-.carte h3{font-size:.95rem;margin-bottom:8px;text-transform:capitalize}
+/* ===== Zone défilante et liste ===== */
+.zone{flex:1;overflow-y:auto;padding:0 10px;scrollbar-width:thin;scrollbar-color:var(--survol) transparent}
 ul{list-style:none;padding:0}
-.tache{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bord)}
-.tache:last-child{border-bottom:0}
-.tache span{flex:1;word-break:break-word}
-.tache.fait span{color:var(--doux);text-decoration:line-through}
-.coche{width:24px;height:24px;flex:none;border:2px solid var(--doux);border-radius:50%;
-  display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.t{display:flex;align-items:center;gap:8px;padding:5px 4px;border-radius:7px}
+.t:hover{background:var(--survol)}
+.t span{flex:1;word-break:break-word}
+.t.fait span{color:var(--doux);text-decoration:line-through}
+.coche{width:16px;height:16px;flex:none;border:1.5px solid var(--doux);border-radius:50%;
+  display:grid;place-items:center;font-size:10px;font-weight:700}
 .fait .coche{background:var(--accent);border-color:var(--accent);color:var(--accent-t)}
-.suppr{color:var(--doux);font-size:1.3rem;line-height:1;padding:2px 8px;border-radius:6px}
-.suppr:hover{color:var(--danger)}
-.vide{color:var(--doux);font-size:.9rem;padding:6px 0}
-form.ajout{display:flex;gap:8px;margin-top:10px}
-form.ajout input,textarea{flex:1;min-width:0;background:var(--bg);border:1px solid var(--bord);
-  border-radius:8px;padding:9px 11px;width:100%}
-form.ajout button,.btn{background:var(--accent);color:var(--accent-t);border-radius:8px;padding:9px 14px;font-weight:600}
+.suppr{color:var(--doux);font-size:15px;line-height:1;padding:0 5px;border-radius:5px;opacity:0}
+.t:hover .suppr,.suppr:focus-visible{opacity:1}
+@media (hover:none){.suppr{opacity:.7}}
+.vide{color:var(--doux);padding:6px 4px;font-size:12px}
 
 /* ===== Semaine ===== */
-.grille-semaine{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:start}
+.jour{padding:6px 0 2px}
+.jour h3{font-size:11px;font-weight:700;color:var(--doux);text-transform:capitalize;padding:0 4px}
+.jour.auj h3{color:var(--accent)}
 
-/* ===== Mois ===== */
-.grille-mois{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:16px}
-.entete-jour{text-align:center;color:var(--doux);font-size:.8rem;padding:4px 0}
-.case{aspect-ratio:1.25;border:1px solid var(--bord);background:var(--carte);border-radius:8px;
-  padding:6px;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
-.case.hors{opacity:.4}
-.case.aujourdhui{border-color:var(--accent);font-weight:700}
-.case.choisi{background:var(--accent-fond);border-color:var(--accent)}
-.case small{color:var(--accent);font-weight:700}
+/* ===== Formulaires d'ajout ===== */
+.ajout{display:flex;gap:4px;margin:2px 0}
+.ajout input,.ajout textarea{flex:1;min-width:0;background:var(--survol);border:0;border-radius:8px;padding:6px 9px;resize:none}
+.ajout input::placeholder,.ajout textarea::placeholder{color:var(--doux)}
+.ajout button{width:28px;border-radius:8px;background:var(--accent);color:var(--accent-t);font-weight:700}
+.pied{padding:6px 10px 10px}
 
 /* ===== Idées ===== */
-.note{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-bottom:1px solid var(--bord)}
+.note{padding:6px 4px}
 .note p{white-space:pre-wrap;word-break:break-word}
-.note div{display:flex;gap:14px;font-size:.85rem;color:var(--doux)}
+.note div{display:flex;gap:10px;font-size:11px;color:var(--doux);margin-top:2px}
 .note button{color:var(--accent);font-weight:600}
-.note button.rouge{color:var(--danger)}
+.note .rouge{color:var(--danger)}
 .note time{margin-left:auto}
-
-/* ===== Bouton flottant et fenêtre de capture rapide ===== */
-#fab{position:fixed;right:18px;bottom:calc(20px + env(safe-area-inset-bottom));width:56px;height:56px;
-  border-radius:50%;background:var(--accent);color:var(--accent-t);font-size:1.8rem;
-  box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:6}
-dialog{margin:auto;border:1px solid var(--bord);border-radius:var(--r);background:var(--carte);
-  color:var(--texte);padding:18px;width:min(92vw,440px)}
-dialog::backdrop{background:rgba(0,0,0,.45)}
-dialog h3{margin-bottom:10px}
-dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
-
-/* ===== Mobile : navigation en barre du bas, semaine en liste ===== */
-@media (max-width:760px){
-  header{padding:10px 14px}
-  header h1{margin-right:auto}
-  nav{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:7;background:var(--carte);
-    border-top:1px solid var(--bord);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:2px}
-  nav button{flex:1;padding:10px 4px;font-size:.85rem;border-radius:10px}
-  main{padding:14px 14px 150px}
-  #fab{bottom:calc(76px + env(safe-area-inset-bottom))}
-  .grille-semaine{grid-template-columns:1fr}
-  .case{aspect-ratio:1;padding:4px;font-size:.85rem}
-}
-@media (min-width:761px) and (max-width:1000px){.grille-semaine{grid-template-columns:repeat(2,1fr)}}
+.haut { -webkit-app-region: drag; }
+.haut * { -webkit-app-region: no-drag; }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>Planning</h1>
-  <span id="etatSync"></span>
-  <nav id="nav" aria-label="Vues">
-    <button data-vue="jour">Journée</button>
-    <button data-vue="semaine">Semaine</button>
-    <button data-vue="mois">Mois</button>
-    <button data-vue="idees">Idées</button>
-  </nav>
-  <button id="btnTheme" title="Changer de thème" aria-label="Changer de thème">◐</button>
-</header>
-
-<main id="app"></main>
-
-<!-- Capture rapide d'une idée, disponible depuis toutes les vues -->
-<button id="fab" aria-label="Noter une idée">+</button>
-<dialog id="dlgIdee">
-  <form method="dialog" id="formIdee">
-    <h3>Nouvelle idée</h3>
-    <textarea id="texteIdee" rows="4" placeholder="Note ce qui te passe par la tête…" required></textarea>
-    <div class="actions">
-      <button type="button" id="annulerIdee" class="btn" style="background:var(--bg);color:var(--texte)">Annuler</button>
-      <button class="btn">Enregistrer</button>
+<div class="widget">
+  <div class="haut">
+    <button class="fleche" data-act="prec" aria-label="Précédent">‹</button>
+    <h1 id="titre"></h1>
+    <button class="fleche" data-act="suiv" aria-label="Suivant">›</button>
+    <span class="espace"></span>
+    <span id="etat" title="Synchronisation"></span>
+    <div class="vues" id="vues" role="group" aria-label="Vues">
+      <button data-vue="jour">Jour</button>
+      <button data-vue="semaine">Sem.</button>
+      <button data-vue="idees">Idées</button>
     </div>
-  </form>
-</dialog>
+    <button id="theme" title="Changer de thème" aria-label="Changer de thème">◐</button>
+  </div>
+  <div class="zone" id="zone"></div>
+  <div class="pied" id="pied"></div>
+</div>
 
 <script>
 /* =====================================================================
-   CONFIGURATION DE LA SYNCHRONISATION (Supabase)
-   Laisse SUPABASE_URL et SUPABASE_CLE vides : l'app fonctionne alors
-   uniquement avec le LocalStorage du navigateur.
+   SYNCHRONISATION SUPABASE (identique à index.html)
+   Laisse les deux premières variables vides pour rester en local.
+   Utilise la même table, la même clé et le même ID_UTILISATEUR que
+   index.html : les deux versions partagent alors les mêmes données.
 
-   Pour activer la synchro PC <-> téléphone :
-   1. Crée un projet gratuit sur https://supabase.com
-   2. Dans « SQL Editor », exécute :
-
-      create table planning (
-        id   text primary key,
-        data jsonb  not null,
-        maj  bigint not null
-      );
-      alter table planning enable row level security;
-      create policy "acces_anon" on planning for all
-        using (true) with check (true);
-
-   3. Dans « Project Settings > API », copie l'URL du projet et la clé
-      « anon public », puis colle-les ci-dessous.
-   4. Choisis un ID_UTILISATEUR long et impossible à deviner : la
-      politique ci-dessus laisse l'accès à toute personne qui connaît
-      la clé et cet identifiant.
+   SQL à exécuter une fois dans Supabase (« SQL Editor ») :
+     create table planning (id text primary key, data jsonb not null, maj bigint not null);
+     alter table planning enable row level security;
+     create policy "acces_anon" on planning for all using (true) with check (true);
+   La politique laisse l'accès à qui connaît la clé et l'identifiant :
+   choisis un ID_UTILISATEUR long et impossible à deviner.
    ===================================================================== */
-const SUPABASE_URL  = "https://hexjxmyvhgyqkpkietoe.supabase.co";   // ex. "https://abcdxyz.supabase.co"
-const SUPABASE_CLE  = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhleGp4bXl2aGd5cWtwa2lldG9lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MzYwNDIsImV4cCI6MjExMjAxMjA0Mn0.MwM_copPaIIpniqQbU6HTCYV9vWuwBVjEeoV1PDe-Vc";   // clé « anon public »
+const SUPABASE_URL   = "https://hexjxmyvhgyqkpkietoe.supabase.co";   // ex. "https://abcdxyz.supabase.co"
+const SUPABASE_CLE   = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhleGp4bXl2aGd5cWtwa2lldG9lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MzYwNDIsImV4cCI6MjExMjAxMjA0Mn0.MwM_copPaIIpniqQbU6HTCYV9vWuwBVjEeoV1PDe-Vc";   // clé « anon public »
 const SUPABASE_TABLE = "planning";
 const ID_UTILISATEUR = "moisecorp-planning-2026-secret";
 
-/* ===================== Outils généraux ===================== */
-const CLE_STOCKAGE = "planning_v1";
+/* ===================== Outils ===================== */
+const CLE_STOCKAGE = "planning_v1";          // même clé que index.html
 const $ = (s) => document.querySelector(s);
 const echapper = (t) => t.replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nouvelId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const pad = (n) => String(n).padStart(2, "0");
 const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-const depuisIso = (s) => { const [a, m, j] = s.split("-").map(Number); return new Date(a, m - 1, j); };
 const ajouterJours = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const lundiDe = (d) => ajouterJours(d, -((d.getDay() + 6) % 7));
 const fmt = (d, opt) => d.toLocaleDateString("fr-FR", opt);
 const aujourdhui = () => iso(new Date());
 
-/* ===================== État de l'application ===================== */
-// etat.taches : { id, titre, date (AAAA-MM-JJ), fait, cree }
-// etat.notes  : { id, texte, cree }
-// etat.maj    : horodatage de la dernière modification (sert à la synchro)
+/* ===================== État ===================== */
+// taches : { id, titre, date (AAAA-MM-JJ), fait, cree } — notes : { id, texte, cree }
 let etat = charger();
-let vue = "jour";
-let curseur = new Date();          // date de référence des vues
-let jourMois = aujourdhui();       // jour sélectionné dans la vue Mois
-let focusDate = null;              // champ à refocaliser après un rendu
+/* ===================== Report automatique au lendemain ===================== */
+function reporterTachesNonFaites() {
+  const auj = aujourdhui();
+  let modifie = false;
+  etat.taches.forEach((t) => {
+    if (!t.fait && t.date < auj) {
+      t.date = auj;
+      modifie = true;
+    }
+  });
+  if (modifie) {
+    etat.maj = Date.now();
+    sauverLocal();
+  }
+}
+reporterTachesNonFaites();
+// Vérifie aussi automatiquement toutes les minutes (utile si le PC reste allumé après minuit)
+setInterval(() => {
+  reporterTachesNonFaites();
+  if (typeof rendre === "function") rendre();
+}, 60000);
+let vue = localStorage.getItem("planning_vue") || "jour";
+let curseur = new Date();
+let focusSel = null;                         // champ à refocaliser après un rendu
 
 function charger() {
   try {
@@ -196,11 +171,9 @@ function charger() {
   } catch (e) {}
   return { taches: [], notes: [], maj: 0 };
 }
-function sauverLocal() {
-  try { localStorage.setItem(CLE_STOCKAGE, JSON.stringify(etat)); } catch (e) {}
-}
+function sauverLocal() { try { localStorage.setItem(CLE_STOCKAGE, JSON.stringify(etat)); } catch (e) {} }
 
-/* Toute modification passe par cette fonction : sauvegarde, rendu, synchro */
+// Toute modification passe ici : sauvegarde, rendu, envoi différé
 function modifier(fn) {
   fn();
   etat.maj = Date.now();
@@ -209,173 +182,110 @@ function modifier(fn) {
   planifierEnvoi();
 }
 
-/* ===================== Synchronisation Supabase ===================== */
+/* ===================== Synchronisation ===================== */
 const syncActive = () => Boolean(SUPABASE_URL && SUPABASE_CLE);
 const entetes = () => ({ apikey: SUPABASE_CLE, Authorization: "Bearer " + SUPABASE_CLE, "Content-Type": "application/json" });
 const url = () => `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`;
 let minuteur = null;
 
-function afficherSync(texte) { $("#etatSync").textContent = texte; }
+function pastille(ok, texte) { const p = $("#etat"); p.className = ok ? "ok" : ""; p.title = texte; }
 
-// Récupère la version distante ; la plus récente (champ maj) l'emporte
+// La version la plus récente (champ maj) l'emporte
 async function recevoir() {
-  if (!syncActive()) return afficherSync("Local");
+  if (!syncActive()) return pastille(false, "Local uniquement");
   try {
     const r = await fetch(`${url()}?id=eq.${encodeURIComponent(ID_UTILISATEUR)}&select=data,maj`, { headers: entetes() });
     if (!r.ok) throw new Error(r.status);
-    const lignes = await r.json();
-    const distant = lignes[0];
-    if (distant && distant.maj > etat.maj) {
-      etat = { ...distant.data, maj: distant.maj };
-      sauverLocal();
-      rendre();
-    } else if (!distant || distant.maj < etat.maj) {
-      await envoyer();
-    }
-    afficherSync("Synchronisé");
-  } catch (e) { afficherSync("Hors ligne"); }
+    const distant = (await r.json())[0];
+    if (distant && distant.maj > etat.maj) { etat = { ...distant.data, maj: distant.maj }; sauverLocal(); rendre(); }
+    else if (!distant || distant.maj < etat.maj) await envoyer();
+    pastille(true, "Synchronisé");
+  } catch (e) { pastille(false, "Hors ligne"); }
 }
-
 async function envoyer() {
   if (!syncActive()) return;
   try {
-    const r = await fetch(url(), {
-      method: "POST",
-      headers: { ...entetes(), Prefer: "resolution=merge-duplicates" },
-      body: JSON.stringify({ id: ID_UTILISATEUR, data: etat, maj: etat.maj })
-    });
+    const r = await fetch(url(), { method: "POST", headers: { ...entetes(), Prefer: "resolution=merge-duplicates" },
+      body: JSON.stringify({ id: ID_UTILISATEUR, data: etat, maj: etat.maj }) });
     if (!r.ok) throw new Error(r.status);
-    afficherSync("Synchronisé");
-  } catch (e) { afficherSync("Hors ligne"); }
+    pastille(true, "Synchronisé");
+  } catch (e) { pastille(false, "Hors ligne"); }
 }
-
-// Envoi différé pour regrouper plusieurs modifications rapprochées
-function planifierEnvoi() {
-  if (!syncActive()) return;
-  afficherSync("Envoi…");
-  clearTimeout(minuteur);
-  minuteur = setTimeout(envoyer, 800);
-}
-
-// Re-synchronise chaque fois que l'onglet redevient visible
+function planifierEnvoi() { if (syncActive()) { clearTimeout(minuteur); minuteur = setTimeout(envoyer, 800); } }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) recevoir(); });
 
-/* ===================== Composants d'affichage ===================== */
-function listeTaches(dateIso) {
-  const taches = etat.taches.filter((t) => t.date === dateIso)
-    .sort((a, b) => Number(a.fait) - Number(b.fait) || a.cree - b.cree);
-  const lignes = taches.map((t) => `
-    <li class="tache ${t.fait ? "fait" : ""}">
+/* ===================== Composants ===================== */
+function lignes(dateIso) {
+  const l = etat.taches.filter((t) => t.date === dateIso)
+    .sort((a, b) => Number(a.fait) - Number(b.fait) || a.cree - b.cree)
+    .map((t) => `<li class="t ${t.fait ? "fait" : ""}">
       <button class="coche" data-act="coche" data-id="${t.id}" aria-label="Terminer">${t.fait ? "✓" : ""}</button>
       <span>${echapper(t.titre)}</span>
-      <button class="suppr" data-act="suppr" data-id="${t.id}" aria-label="Supprimer">×</button>
-    </li>`).join("");
-  return `<ul>${lignes || '<li class="vide">Aucune tâche.</li>'}</ul>
-    <form class="ajout" data-form="tache" data-date="${dateIso}">
-      <input placeholder="Ajouter une tâche…" maxlength="200" required aria-label="Nouvelle tâche">
-      <button>Ajouter</button>
-    </form>`;
+      <button class="suppr" data-act="suppr" data-id="${t.id}" aria-label="Supprimer">×</button></li>`).join("");
+  return `<ul>${l || '<li class="vide">Rien de prévu.</li>'}</ul>`;
 }
+const formTache = (d, ph) => `<form class="ajout" data-form="tache" data-date="${d}">
+  <input placeholder="${ph}" maxlength="200" required aria-label="Nouvelle tâche"><button aria-label="Ajouter">+</button></form>`;
 
-function compteur(dateIso) {
+function bilan(dateIso) {
   const t = etat.taches.filter((x) => x.date === dateIso);
-  return t.length ? `${t.filter((x) => x.fait).length}/${t.length} terminées` : "";
+  return t.length ? `<small>${t.filter((x) => x.fait).length}/${t.length}</small>` : "";
 }
 
-/* ===================== Les quatre vues ===================== */
+/* ===================== Vues : chacune remplit le titre, la zone et le pied ===================== */
 function vueJour() {
   const d = iso(curseur);
-  return `${barre(fmt(curseur, { weekday: "long", day: "numeric", month: "long", year: "numeric" }), compteur(d))}
-    <div class="carte ${d === aujourdhui() ? "aujourdhui" : ""}">${listeTaches(d)}</div>`;
+  $("#titre").innerHTML = fmt(curseur, { weekday: "short", day: "numeric", month: "short" }) + bilan(d);
+  $("#zone").innerHTML = lignes(d);
+  $("#pied").innerHTML = formTache(d, "Nouvelle tâche…");
 }
-
 function vueSemaine() {
   const debut = lundiDe(curseur);
-  const fin = ajouterJours(debut, 6);
-  const titre = `${fmt(debut, { day: "numeric", month: "short" })} – ${fmt(fin, { day: "numeric", month: "short" })}`;
-  let cartes = "";
+  $("#titre").textContent = `${fmt(debut, { day: "numeric" })} – ${fmt(ajouterJours(debut, 6), { day: "numeric", month: "short" })}`;
+  let html = "";
   for (let i = 0; i < 7; i++) {
     const j = ajouterJours(debut, i), d = iso(j);
-    cartes += `<section class="carte ${d === aujourdhui() ? "aujourdhui" : ""}">
-      <h3>${fmt(j, { weekday: "long", day: "numeric" })}</h3>${listeTaches(d)}</section>`;
+    html += `<section class="jour ${d === aujourdhui() ? "auj" : ""}">
+      <h3>${fmt(j, { weekday: "short", day: "numeric" })}</h3>${lignes(d)}${formTache(d, "+")}</section>`;
   }
-  return `${barre(titre, "")}<div class="grille-semaine">${cartes}</div>`;
+  $("#zone").innerHTML = html;
+  $("#pied").innerHTML = "";
 }
-
-function vueMois() {
-  const premier = new Date(curseur.getFullYear(), curseur.getMonth(), 1);
-  const debut = lundiDe(premier);
-  let html = ["L", "M", "M", "J", "V", "S", "D"].map((l) => `<div class="entete-jour">${l}</div>`).join("");
-  for (let i = 0; i < 42; i++) {                       // 6 semaines affichées
-    const j = ajouterJours(debut, i), d = iso(j);
-    const ouvertes = etat.taches.filter((t) => t.date === d && !t.fait).length;
-    const classes = ["case", j.getMonth() !== premier.getMonth() && "hors",
-      d === aujourdhui() && "aujourdhui", d === jourMois && "choisi"].filter(Boolean).join(" ");
-    html += `<button class="${classes}" data-act="jour" data-date="${d}">
-      <span>${j.getDate()}</span><small>${ouvertes ? "● " + ouvertes : ""}</small></button>`;
-  }
-  const titre = fmt(premier, { month: "long", year: "numeric" });
-  return `${barre(titre, "")}<div class="grille-mois">${html}</div>
-    <div class="carte"><h3>${fmt(depuisIso(jourMois), { weekday: "long", day: "numeric", month: "long" })}</h3>
-    ${listeTaches(jourMois)}</div>`;
-}
-
 function vueIdees() {
-  const notes = [...etat.notes].sort((a, b) => b.cree - a.cree).map((n) => `
-    <li class="note"><p>${echapper(n.texte)}</p>
-      <div><button data-act="note-tache" data-id="${n.id}">→ Tâche du jour</button>
+  $("#titre").innerHTML = `Idées<small>${etat.notes.length}</small>`;
+  $("#zone").innerHTML = "<ul>" + ([...etat.notes].sort((a, b) => b.cree - a.cree).map((n) => `
+    <li class="note"><p>${echapper(n.texte)}</p><div>
+      <button data-act="note-tache" data-id="${n.id}">→ Tâche du jour</button>
       <button class="rouge" data-act="note-suppr" data-id="${n.id}">Supprimer</button>
-      <time>${fmt(new Date(n.cree), { day: "numeric", month: "short" })}</time></div></li>`).join("");
-  return `<div class="barre"><h2>Boîte à idées</h2><span class="compteur">${etat.notes.length} en attente</span></div>
-    <div class="carte">
-      <form class="ajout" data-form="note"><textarea rows="2" placeholder="Une idée, un rappel, un lien…" required aria-label="Nouvelle idée"></textarea><button>Noter</button></form>
-      <ul>${notes || '<li class="vide" style="margin-top:10px">Aucune idée pour l’instant.</li>'}</ul>
-    </div>`;
-}
-
-// Barre de titre avec navigation précédent / aujourd'hui / suivant
-function barre(titre, info) {
-  return `<div class="barre"><h2>${titre}</h2><span class="compteur">${info}</span>
-    <button data-act="prec" aria-label="Précédent">‹</button>
-    <button data-act="auj">Aujourd’hui</button>
-    <button data-act="suiv" aria-label="Suivant">›</button></div>`;
+      <time>${fmt(new Date(n.cree), { day: "numeric", month: "short" })}</time></div></li>`).join("")
+    || '<li class="vide">Boîte vide.</li>') + "</ul>";
+  $("#pied").innerHTML = `<form class="ajout" data-form="note"><textarea rows="2" placeholder="Une idée, un rappel…" required aria-label="Nouvelle idée"></textarea><button aria-label="Noter">+</button></form>`;
 }
 
 function rendre() {
-  document.querySelectorAll("#nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.vue === vue));
-  $("#app").innerHTML = { jour: vueJour, semaine: vueSemaine, mois: vueMois, idees: vueIdees }[vue]();
-  $("#fab").style.display = vue === "idees" ? "none" : "";
-  if (focusDate) {
-    const champ = document.querySelector(`[data-form="tache"][data-date="${focusDate}"] input`);
-    if (champ) champ.focus();
-    focusDate = null;
-  }
+  document.querySelectorAll("#vues button").forEach((b) => b.setAttribute("aria-current", b.dataset.vue === vue));
+  document.querySelectorAll(".fleche[data-act]").forEach((b) => (b.style.visibility = vue === "idees" ? "hidden" : ""));
+  const haut = $("#zone").scrollTop;
+  ({ jour: vueJour, semaine: vueSemaine, idees: vueIdees })[vue]();
+  $("#zone").scrollTop = haut;
+  if (focusSel) { const c = document.querySelector(focusSel); if (c) c.focus(); focusSel = null; }
 }
 
-/* ===================== Navigation temporelle ===================== */
-function deplacer(sens) {
-  if (vue === "jour") curseur = ajouterJours(curseur, sens);
-  else if (vue === "semaine") curseur = ajouterJours(curseur, 7 * sens);
-  else if (vue === "mois") {
-    curseur = new Date(curseur.getFullYear(), curseur.getMonth() + sens, 1);
-    jourMois = iso(curseur);
-  }
-  rendre();
-}
-
-/* ===================== Gestion des événements ===================== */
+/* ===================== Événements ===================== */
 document.addEventListener("click", (e) => {
-  const vueBtn = e.target.closest("[data-vue]");
-  if (vueBtn) { vue = vueBtn.dataset.vue; rendre(); window.scrollTo(0, 0); return; }
-
+  const v = e.target.closest("[data-vue]");
+  if (v) {
+    vue = v.dataset.vue; localStorage.setItem("planning_vue", vue);
+    if (vue === "idees") focusSel = '[data-form="note"] textarea';
+    $("#zone").scrollTop = 0; rendre(); return;
+  }
   const b = e.target.closest("[data-act]");
   if (!b) return;
-  const { act, id, date } = b.dataset;
-
-  if (act === "prec") deplacer(-1);
-  else if (act === "suiv") deplacer(1);
-  else if (act === "auj") { curseur = new Date(); jourMois = aujourdhui(); rendre(); }
-  else if (act === "jour") { jourMois = date; curseur = depuisIso(date); rendre(); }
+  const { act, id } = b.dataset;
+  if (act === "prec" || act === "suiv") {
+    curseur = ajouterJours(curseur, (act === "prec" ? -1 : 1) * (vue === "semaine" ? 7 : 1));
+    rendre();
+  }
   else if (act === "coche") modifier(() => { const t = etat.taches.find((x) => x.id === id); t.fait = !t.fait; });
   else if (act === "suppr") modifier(() => { etat.taches = etat.taches.filter((x) => x.id !== id); });
   else if (act === "note-suppr") modifier(() => { etat.notes = etat.notes.filter((x) => x.id !== id); });
@@ -391,51 +301,35 @@ document.addEventListener("submit", (e) => {
   const f = e.target.closest("[data-form]");
   if (!f) return;
   e.preventDefault();
-  const champ = f.querySelector("input, textarea");
-  const texte = champ.value.trim();
+  const texte = f.querySelector("input, textarea").value.trim();
   if (!texte) return;
   if (f.dataset.form === "tache") {
-    focusDate = f.dataset.date;
+    focusSel = `[data-form="tache"][data-date="${f.dataset.date}"] input`;
     modifier(() => etat.taches.push({ id: nouvelId(), titre: texte, date: f.dataset.date, fait: false, cree: Date.now() }));
   } else {
+    focusSel = '[data-form="note"] textarea';
     modifier(() => etat.notes.push({ id: nouvelId(), texte, cree: Date.now() }));
   }
 });
 
-// Dans la boîte à idées : Entrée valide, Maj+Entrée saute une ligne
+// Idées : Entrée valide, Maj+Entrée saute une ligne
 document.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey && e.target.matches('[data-form="note"] textarea')) {
-    e.preventDefault();
-    e.target.form.requestSubmit();
+    e.preventDefault(); e.target.form.requestSubmit();
   }
 });
 
-/* ===================== Capture rapide (bouton +) ===================== */
-const dlg = $("#dlgIdee");
-$("#fab").onclick = () => { $("#texteIdee").value = ""; dlg.showModal(); $("#texteIdee").focus(); };
-$("#annulerIdee").onclick = () => dlg.close();
-$("#formIdee").addEventListener("submit", () => {
-  const texte = $("#texteIdee").value.trim();
-  if (texte) modifier(() => etat.notes.push({ id: nouvelId(), texte, cree: Date.now() }));
-});
-$("#texteIdee").addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("#formIdee").requestSubmit();
-});
-
-/* ===================== Thème sombre / clair ===================== */
-function appliquerTheme(t) { document.documentElement.dataset.theme = t; }
-let theme = localStorage.getItem("planning_theme") ||
-  (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-appliquerTheme(theme);
-$("#btnTheme").onclick = () => {
+/* ===================== Thème ===================== */
+let theme = localStorage.getItem("planning_theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+document.documentElement.dataset.theme = theme;
+$("#theme").onclick = () => {
   theme = theme === "dark" ? "light" : "dark";
   localStorage.setItem("planning_theme", theme);
-  appliquerTheme(theme);
+  document.documentElement.dataset.theme = theme;
 };
 
 /* ===================== Démarrage ===================== */
 rendre();
-afficherSync(syncActive() ? "Connexion…" : "Local");
 recevoir();
 </script>
 </body>
